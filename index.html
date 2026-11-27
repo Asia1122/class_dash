@@ -197,6 +197,12 @@ body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(135deg,#e8
 .bookmark-arrow{font-size:10px;color:#aaa;flex-shrink:0;}
 
 .popup-memo-ta{flex:1;background:transparent;border:none;outline:none;padding:10px;font-family:"Noto Sans KR",sans-serif;font-size:13px;color:#333;resize:none;border-radius:0 0 12px 12px;width:100%;box-sizing:border-box;word-break:break-word;white-space:pre-wrap;}
+/* 학급 온도계 버튼: 카드 폭에 맞춰 함께 줄어듦 */
+#thermo-ctrl{display:flex;align-items:center;justify-content:center;gap:3px;flex-shrink:0;padding-bottom:4px;width:100%;max-width:170px;min-width:0;}
+#thermo-ctrl .s-btn{flex:1 1 0;min-width:0;height:22px;padding:0;}
+#thermo-ctrl .t1{max-width:22px;font-size:14px;}
+#thermo-ctrl .t5{max-width:28px;font-size:11px;border-radius:11px;}
+#thermo-val{flex:1.6 1 0;min-width:0;max-width:44px;font-size:16px;font-weight:700;color:#1a5c2a;text-align:center;white-space:nowrap;}
 /* 명언 */
 #quote-text{font-size:17px;font-weight:600;color:#2d4a2d;line-height:1.7;margin-bottom:8px;text-align:center;}
 #quote-author{font-size:14px;color:#7aaa7a;font-weight:500;text-align:center;}
@@ -550,12 +556,12 @@ body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(135deg,#e8
             </svg>
           </div>
           <!-- 온도 수치 + 버튼 -->
-          <div id="thermo-ctrl" style="display:flex;align-items:center;gap:6px;flex-shrink:0;padding-bottom:4px;">
-            <button class="s-btn minus" onclick="changeTemp(-5)" title="5도 내리기" style="width:34px;height:30px;font-size:13px;border-radius:15px;">−5</button>
-            <button class="s-btn minus" onclick="changeTemp(-1)" title="1도 내리기" style="width:30px;height:30px;font-size:18px;">−</button>
-            <span id="thermo-val" style="font-size:20px;font-weight:700;color:#1a5c2a;min-width:48px;text-align:center;">0°</span>
-            <button class="s-btn" onclick="changeTemp(1)" title="1도 올리기" style="width:30px;height:30px;font-size:18px;">+</button>
-            <button class="s-btn" onclick="changeTemp(5)" title="5도 올리기" style="width:34px;height:30px;font-size:13px;border-radius:15px;">+5</button>
+          <div id="thermo-ctrl">
+            <button class="s-btn minus t5" onclick="changeTemp(-5)" title="5도 내리기">−5</button>
+            <button class="s-btn minus t1" onclick="changeTemp(-1)" title="1도 내리기">−</button>
+            <span id="thermo-val">0°</span>
+            <button class="s-btn t1" onclick="changeTemp(1)" title="1도 올리기">+</button>
+            <button class="s-btn t5" onclick="changeTemp(5)" title="5도 올리기">+5</button>
           </div>
         </div>
       </div>
